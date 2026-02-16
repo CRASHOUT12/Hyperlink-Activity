@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Ebolt — Landing</title>
+  <link rel="stylesheet" href="styles.css">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Full header + hero with decorative clouds and dashboard mockup -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="logo">ebolt</div>
+      <nav class="main-nav">
+        <a href="#products">Products</a>
+        <a href="#resources">Resources</a>
+        <a href="#company">Company</a>
+        <a href="#testimonials">What teams say</a>
+      </nav>
+      <div class="header-actions">
+        <a class="link-muted" href="#login">Log In</a>
+        <a class="btn-signup" href="#signup">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="hero-surface">
+    <svg id="svgCloudsLanding" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+      <defs>
+        <filter id="b2" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="22"/></filter>
+      </defs>
+      <g filter="url(#b2)" opacity="0.92">
+        <ellipse cx="300" cy="720" rx="500" ry="160" fill="#ffffff"/>
+        <ellipse cx="900" cy="760" rx="620" ry="180" fill="#ffffff"/>
+        <ellipse cx="1500" cy="700" rx="400" ry="140" fill="#ffffff"/>
+      </g>
+    </svg>
+
+    <main class="landing-hero container">
+        <div class="hero-copy large">
+          <div class="badge">⭐ 4.9 rating • 300+ reviews</div>
+          <h1 class="animate-hero">Best way to start and grow your company</h1>
+          <p class="hero-sub">For those who want more from their company there's Ebolt. Sign up for free, in a tap.</p>
+          <div class="hero-ctas">
+            <a class="btn-primary" href="#products">Get Started</a>
+            <a class="link-muted" href="#contact">Contact Us</a>
+          </div>
+        
+        </div>
+
+      <div class="hero-mock">
+        <div class="dashboard-mock">
+          <header class="dm-header">
+            <div class="dm-logo">clemta</div>
+            <div class="dm-actions">Quick Actions &nbsp; <span class="badge small">Connect Stripe</span></div>
+          </header>
+          <div class="dm-body">
+            <aside class="dm-side">
+              <ul>
+                <li class="active">Dashboard</li>
+                <li>Invoices</li>
+                <li>Books</li>
+                <li>Documents</li>
+              </ul>
+            </aside>
+            <section class="dm-main">
+              <div class="panel">
+                <h4>Getting Started</h4>
+                <div class="panel-row">
+                  <div class="box small"></div>
+                  <div class="box small"></div>
+                  <div class="box small"></div>
+                </div>
+              </div>
+              <div class="panel right">
+                <h4>Tax Events</h4>
+                <div class="calendar"></div>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  
+
+  <!-- Services and Pricing remain; removed Products, Resources, Company, and Testimonials per request -->
+  <section id="services" class="site-section container">
+    <div class="services-layout">
+      <div class="services-list">
+        <h2>Our all <span class="accent">services</span></h2>
+        <p class="muted">Choose a service to learn more about what we offer and how we can help your team.</p>
+
+        <ul>
+          <li class="service-item active" data-key="security">
+            <button aria-expanded="true"><span class="dot">−</span> Security assessment</button>
+          </li>
+          <li class="service-item" data-key="cost">
+            <button aria-expanded="false"><span class="dot">+</span> Cost-optimization</button>
+          </li>
+          <li class="service-item" data-key="migrate">
+            <button aria-expanded="false"><span class="dot">+</span> Build & Migrate</button>
+          </li>
+          <li class="service-item" data-key="wafr">
+            <button aria-expanded="false"><span class="dot">+</span> WAFR</button>
+          </li>
+          <li class="service-item" data-key="strategy">
+            <button aria-expanded="false"><span class="dot">+</span> Strategy</button>
+          </li>
+        </ul>
+      </div>
+
+      <div class="service-detail" aria-live="polite">
+        <div class="detail-icon" id="detailIcon">
+          <!-- placeholder icon -->
+          <svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><rect width="24" height="24" rx="6" fill="#EAF6FF"/><path d="M6 12h12" stroke="#0B63A8" stroke-width="1.5" stroke-linecap="round"/></svg>
+        </div>
+        <h3 id="detailTitle">Security assessment</h3>
+        <p id="detailText">Get a clear view of your cloud security. Through manual and automated checks we assess your posture and provide an actionable report to reduce risks and strengthen defenses.</p>
+        <a id="detailCTA" class="btn-primary" href="#contact">Find out more →</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="pricing" class="site-section container">
+    <h2>Pricing</h2>
+    
+    <div class="pricing-grid">
+      <div class="price-card popular">
+        <h3>Team</h3>
+        <div class="price">$12<span>/user/mo</span></div>
+        <ul>
+          <li>Unlimited docs</li>
+          <li>Team permissions</li>
+          <li>Priority support</li>
+        </ul>
+        <a class="btn-primary" href="#signup">Choose Team</a>
+      </div>
+      <div class="price-card">
+        <h3>Starter</h3>
+        <div class="price">$0<span>/user/mo</span></div>
+        <ul>
+          <li>Basic collaboration</li>
+          <li>Up to 5 members</li>
+        </ul>
+        <a class="btn-primary" href="#signup">Start Free</a>
+      </div>
+      <div class="price-card">
+        <h3>Enterprise</h3>
+        <div class="price">Custom</div>
+        <ul>
+          <li>SAML / SSO</li>
+          <li>Dedicated support</li>
+        </ul>
+        <a class="btn-primary" href="#contact">Contact Sales</a>
+      </div>
+    </div>
+  </section>
+
+  <footer class="landing-footer">
+    <div class="container">© 2026 Ebolt — Built with care — <a href="#" data-modal="terms" class="link-muted">Terms</a> · <a href="#" data-modal="privacy" class="link-muted">Privacy Policy</a></div>
+  </footer>
+
+  <!-- Modal overlay (shared for Terms / Privacy) -->
+  <div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <header class="modal-header">
+        <h2 id="modalTitle">Title</h2>
+        <button id="modalClose" class="modal-close" aria-label="Close dialog">✕</button>
+      </header>
+      <div id="modalBody" class="modal-body">
+        <!-- populated by JS -->
+      </div>
+      <footer class="modal-footer">
+        <button id="modalCloseFooter" class="btn-primary">Close</button>
+      </footer>
+    </div>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ebolt Auth</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="auth-wrapper">
+
+  <!-- Animated SVG Clouds (layered puffy shapes + subtle motion) -->
+  <svg id="svgClouds" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    <defs>
+      <filter id="blur" x="-50%" y="-50%" width="200%" height="200%">
+        <feGaussianBlur stdDeviation="16" result="b" />
+      </filter>
+    </defs>
+
+    <!-- Far layer (slow, faint) -->
+    <g class="cloud-layer far" data-speed="0.18" style="opacity:0.75;" filter="url(#blur)">
+      <ellipse cx="200" cy="520" rx="380" ry="120" fill="#ffffff"/>
+      <ellipse cx="620" cy="560" rx="420" ry="140" fill="#ffffff"/>
+      <ellipse cx="1200" cy="500" rx="480" ry="150" fill="#ffffff"/>
+      <animateTransform attributeName="transform" attributeType="XML" type="translate" from="-80 0" to="80 0" dur="140s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Mid layer (medium speed) -->
+    <g class="cloud-layer mid" data-speed="0.45" style="opacity:0.95;" filter="url(#blur)">
+      <ellipse cx="150" cy="640" rx="220" ry="80" fill="#ffffff"/>
+      <ellipse cx="420" cy="700" rx="300" ry="110" fill="#ffffff"/>
+      <ellipse cx="820" cy="660" rx="340" ry="120" fill="#ffffff"/>
+      <ellipse cx="1260" cy="720" rx="420" ry="140" fill="#ffffff"/>
+      <animateTransform attributeName="transform" attributeType="XML" type="translate" from="100 0" to="-100 0" dur="95s" repeatCount="indefinite"/>
+    </g>
+
+    <!-- Near layer (faster, larger, visually in front) -->
+    <g class="cloud-layer near" data-speed="1" style="opacity:1;" filter="url(#blur)">
+      <ellipse cx="-60" cy="760" rx="280" ry="110" fill="#ffffff"/>
+      <ellipse cx="320" cy="800" rx="360" ry="140" fill="#ffffff"/>
+      <ellipse cx="740" cy="760" rx="420" ry="150" fill="#ffffff"/>
+      <ellipse cx="1240" cy="820" rx="520" ry="180" fill="#ffffff"/>
+      <animateTransform attributeName="transform" attributeType="XML" type="translate" from="-220 0" to="220 0" dur="72s" repeatCount="indefinite"/>
+      <!-- sharper highlights on near-layer to make edges pop -->
+      <g class="near-sharp" style="opacity:0.95;">
+        <ellipse cx="-40" cy="760" rx="220" ry="90" fill="#ffffff"/>
+        <ellipse cx="300" cy="800" rx="300" ry="120" fill="#ffffff"/>
+        <ellipse cx="720" cy="760" rx="340" ry="130" fill="#ffffff"/>
+        <ellipse cx="1220" cy="820" rx="420" ry="160" fill="#ffffff"/>
+      </g>
+    </g>
+  </svg>
+
+  <!-- Modal -->
+  <div class="modal">
+
+    <div class="logo">⚡ Ebolt</div>
+
+    <!-- Login -->
+    <div class="form login-form active">
+      <h2>Sign in with email</h2>
+      <input id="login-email" type="email" placeholder="Email">
+      <input id="login-password" type="password" placeholder="Password">
+      <button id="loginBtn" class="cta" disabled>Get Started</button>
+
+      <div class="switch">
+        Don’t have an account?
+        <span class="toggle">Register</span>
+      </div>
+
+      <div class="links">
+        <a href="#" data-modal="terms">Terms</a> |
+        <a href="#" data-modal="privacy">Privacy Policy</a>
+      </div>
+    </div>
+
+    <!-- Register -->
+    <div class="form register-form">
+      <h2>Create Account</h2>
+      <input type="text" placeholder="Full Name">
+      <input id="reg-email" type="email" placeholder="Email">
+      <input id="reg-password" type="password" placeholder="Password">
+      <button id="registerBtn" disabled>Register</button>
+
+      <div class="switch">
+        Already have an account?
+        <span class="toggle">Login</span>
+      </div>
+
+      <div class="links">
+        <a href="#" data-modal="terms">Terms</a> |
+        <a href="#" data-modal="privacy">Privacy Policy</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- Shared modal overlay for Terms / Privacy -->
+<div id="modalOverlay" class="modal-overlay" aria-hidden="true">
+  <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <header class="modal-header">
+      <h2 id="modalTitle">Title</h2>
+      <button id="modalClose" class="modal-close" aria-label="Close dialog">✕</button>
+    </header>
+    <div id="modalBody" class="modal-body"></div>
+    <footer class="modal-footer">
+      <button id="modalCloseFooter" class="btn-primary">Close</button>
+    </footer>
+  </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
